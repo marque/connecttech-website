@@ -45,7 +45,7 @@ export default function Home() {
             <br />
             Bigger
             <br />
-            <span className={styles.outline}>possibilities.</span>
+            <span className={styles.outline}>possibilities!</span>
           </h1>
           <p className={styles.intro}>
             We are ConnecTech #27757, a FIRST LEGO League team from Bayview Glen School in Toronto. We build and code robots, develop ideas, and share what we learn with other teams.
