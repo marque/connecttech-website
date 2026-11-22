@@ -11,7 +11,7 @@ const photos = [
 ];
 export default function FllKickoffSection() {
  return (
-  <section className={kickoff.panel} aria-labelledby="kickoff-title">
+  <section id="fll-kickoff" className={kickoff.panel} aria-labelledby="kickoff-title">
    <h2 id="kickoff-title">FLL Kickoff</h2>
    <p>This season our school, Bayview Glen hosted the annual First Lego League Kickoff! Many members of our team got a chance to attend as well as lead sessions, which was a very exciting opportunity that allowed us to share our expertise with others and learn more in the process. Overall we as a team really enjoyed this opportunity to share, learn and collaborate with other FLL members.</p>
    <div className={kickoff.photos}>{photos.map(photo => <a key={photo.number} href={`/images/fll-kickoff/kickoff-${photo.number}.webp`} target="_blank" rel="noreferrer" aria-label={`${photo.alt} (opens full photo)`}><Image src={`/images/fll-kickoff/kickoff-${photo.number}.webp`} width={1800} height={1200} alt={photo.alt} sizes="(max-width: 700px) 88vw, (max-width: 1000px) 42vw, 28vw" /></a>)}</div>

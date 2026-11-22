@@ -3,14 +3,70 @@ import KickoffGallery from "@/components/KickoffGallery";
 import Link from "next/link";
 import Image from "next/image";
 import SeasonNav from "@/components/SeasonNav";
+import TeamPortraits from "@/components/TeamPortraits";
 import RobotExperience from "@/components/RobotExperience";
+import { bioglowTeam } from "@/lib/bioglow-team";
+import { coreValues } from "@/lib/core-values";
+import missionBoard from "../../public/images/bioglow-mission-runs.webp";
 import styles from "./page.module.css";
+
+const featuredSections = [
+  { id: "robot", title: "Robot" },
+  { id: "innovation", title: "Innovation" },
+  { id: "core-values", title: "Core Values" },
+];
+
+const sections = [
+  ...featuredSections,
+  { id: "our-mission", title: "#FIRSTLikeAGirl" },
+  { id: "fll-kickoff", title: "FLL Kickoff" },
+  { id: "consult", title: "Consult" },
+  { id: "media", title: "Media" },
+];
+
+const robotStats = [
+  { label: "Our Max Points", value: 440 },
+  { label: "Missions", value: 14 },
+  { label: "Home Areas", value: 2 },
+  { label: "Attachments", value: 5 },
+];
+
+const robotRuns = [
+  { run: 1, missions: [1, 2, 3], alt: "Robot with two raised green paddles and a long arm extending across the table." },
+  { run: 2, missions: [8, 9], alt: "Robot with a tall yellow attachment and a vertical gear rack." },
+  { run: 3, missions: [4, 5, 6], alt: "Robot with an overhead arm and a row of gray tines across the front." },
+  { run: 4, missions: [11, 7, 13, 12], alt: "Robot with an upright black and yellow arm and two black front paddles." },
+  { run: 5, missions: [15], alt: "Robot with a wide black attachment angled down from its front." },
+];
+
+const mediaChannels = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/connectech27757/",
+    action: "Follow @connectech27757",
+    photo: "/images/kickoff-2026/workshop-82.webp",
+    alt: "Workshop participants holding #FIRSTLikeAGirl signs with ConnecTech",
+    gallery: "#kickoff-gallery-title",
+    caption: "The #FIRSTLikeAGirl workshop at Bayview Glen",
+    iconPath: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z",
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@ConnecTech27757",
+    action: "Visit our YouTube channel",
+    photo: "/images/fll-kickoff/kickoff-19.webp",
+    alt: "Students gathered around a LEGO mission table during a robot demonstration",
+    gallery: "#fll-kickoff",
+    caption: "Robot demonstrations at the September FLL kickoff",
+    iconPath: "M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+  },
+];
 
 export default function Home() {
   return (
     <main className={styles.page} id="bioglow">
-      <a className={styles.skip} href="#our-mission">
-        Skip to our mission
+      <a className={styles.skip} href="#hero-title">
+        Skip to content
       </a>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="ConnecTech home">
@@ -34,129 +90,252 @@ export default function Home() {
         </a>
       </header>
 
-      <section
-        className={`${styles.chapter} ${styles.hero}`}
-        aria-labelledby="hero-title"
-        data-chapter="01"
-      >
-        <div className={styles.copy}>
-          <h1 id="hero-title">
-            Small bricks.
-            <br />
-            Bigger
-            <br />
-            <span className={styles.outline}>possibilities!</span>
-          </h1>
-          <p className={styles.intro}>
-            We are ConnecTech #27757, a FIRST LEGO League team from Bayview Glen School in Toronto. We build and code robots, develop ideas, and share what we learn with other teams.
-          </p>
+      <nav aria-label="BIOGLOW sections" className={styles.sectionNav}>
+        {sections.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
+      </nav>
+
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <p className={styles.season}>BIOGLOW · 2026–27 season</p>
+        <h1 id="hero-title" tabIndex={-1}>Meet ConnecTech</h1>
+        <TeamPortraits />
+        <p className={styles.intro}>
+          We’re ConnecTech #27757, a FIRST LEGO League team from Bayview Glen School in Toronto.
+          This season we’re exploring biodiversity through robotics and innovation.
+        </p>
+        <nav aria-label="Season highlights" className={styles.quickLinks}>
+          {featuredSections.map(({ id, title }) => (
+            <a key={id} href={`#${id}`}>
+              {title} <span aria-hidden="true">↓</span>
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <section id="robot" className={styles.section} aria-labelledby="robot-title">
+        <h2 id="robot-title">Our Robot</h2>
+        <div className={styles.viewer}>
+          <RobotExperience inline label="ConnecTech robot model" />
         </div>
-        <div className={styles.mobileRobot}>
-          <RobotExperience inline label="ConnecTech spinning robot" />
-        </div>
+        <dl className="my-8 grid grid-cols-2 gap-3 md:my-12 md:grid-cols-4 md:gap-6">
+          {robotStats.map(({ label, value }) => (
+            <div key={label} className="flex flex-col-reverse items-center gap-1 rounded-xl border-2 border-yellow-200 bg-white px-3 py-5 shadow-md">
+              <dt className="font-medium text-gray-600">{label}</dt>
+              <dd className="text-4xl font-bold text-yellow-700">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <figure className="mx-auto max-w-4xl">
+          <Image
+            src="/images/bioglow-robot-practice.webp"
+            width={2048}
+            height={1536}
+            sizes="(min-width: 980px) 896px, 92vw"
+            alt="ConnecTech teammates gathered around the BIOGLOW mission table during robot practice."
+            className="h-auto w-full rounded-2xl shadow-lg"
+          />
+        </figure>
+        <h3 id="mission-run-strategy" className="mb-5 mt-12 text-2xl font-bold">Mission Run Strategy</h3>
+        <figure className="mx-auto max-w-5xl">
+          <a href={missionBoard.src} className="block rounded-2xl" aria-label="Open the full-size BIOGLOW mission run map">
+            <Image
+              src={missionBoard}
+              sizes="(min-width: 1120px) 1024px, 92vw"
+              alt="BIOGLOW field map with five color-coded runs and arrows tracing the routes between missions and the two home areas."
+              className="h-auto w-full rounded-2xl shadow-lg"
+            />
+          </a>
+        </figure>
+        <h3 id="robot-attachments" className="mb-5 mt-12 scroll-mt-6 text-2xl font-bold">Our Attachments</h3>
+        <ol className="grid grid-cols-4 gap-4 sm:grid-cols-6">
+          {robotRuns.map(({ run, missions, alt }) => (
+            <li key={run} className="col-span-2 nth-3:col-start-2 sm:nth-3:col-start-auto sm:nth-4:col-start-2 rounded-xl border-2 border-yellow-200 bg-white p-3 text-center shadow-md">
+              <a
+                href={`/images/bioglow-run-${run}.webp`}
+                aria-label={`Open the full-size Run ${run} attachment photo`}
+                className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-stone-50"
+              >
+                <Image
+                  src={`/images/bioglow-run-${run}.webp`}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 640px) 30vw, 44vw"
+                  className="object-contain"
+                />
+              </a>
+              <h4 className="mt-3 font-bold">Run {run}</h4>
+              <span className="text-sm text-gray-600">
+                {missions.length === 1 ? "Mission" : "Missions"} {missions.join(", ")}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="innovation" className={styles.section} aria-labelledby="innovation-title">
+        <h2 id="innovation-title">Innovation</h2>
+        <p>BIOGLOW project details are coming soon.</p>
+      </section>
+
+      <section id="core-values" className={styles.section} aria-labelledby="values-title">
+        <h2 id="values-title">What We Stand For</h2>
+        <p>The six FIRST LEGO League Core Values guide how we work together.</p>
+        <ul className={styles.values}>
+          {coreValues.map(({ name, image, description }) => (
+            <li key={name}>
+              <Image src={image} width={68} height={68} alt="" />
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+
+        <section id="team" className="mt-14" aria-labelledby="team-title">
+          <h3 id="team-title" className="mb-8 text-3xl font-bold">Meet the Team</h3>
+          <ul className="grid grid-cols-1 gap-6 text-left md:grid-cols-2">
+            {bioglowTeam.map(({ name, portrait, value, why }) => (
+              <li key={name} className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-md sm:p-6 md:last:odd:col-span-full">
+                <Image
+                  src={`/images/bioglow-team/${portrait}`}
+                  alt={name}
+                  width={80}
+                  height={80}
+                  className="size-20 shrink-0 rounded-xl shadow-lg"
+                />
+                <div>
+                  <h4 className="text-lg font-semibold">{name}</h4>
+                  <p className="mb-2 font-bold text-yellow-800">
+                    <span className="sr-only">Favourite Core Value: </span>{value}
+                  </p>
+                  <p className="text-sm leading-relaxed text-gray-600">{why}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <section
         id="our-mission"
-        className={`${styles.chapter} ${styles.mission}`}
+        className={`${styles.section} ${styles.sectionPanel}`}
         aria-labelledby="mission-title"
-        data-chapter="02"
       >
-        <div className={styles.copy}>
-          <span className={styles.sectionLabel}>01 / OPENING DOORS</span>
-          <h2 id="mission-title" className={styles.campaignBanner}>
-            <a href="https://firstlikeagirl.com/boards/" target="_blank" rel="noreferrer">
-              <Image
-                src="/images/firstlikeagirl-mark.png"
-                width={1200}
-                height={153}
-                alt="Official #FIRSTLikeAGirl campaign mark"
-                sizes="(max-width: 700px) 88vw, (max-width: 1200px) 48vw, 600px"
-              />
-              <span className={styles.srOnly}> (opens in a new tab)</span>
-            </a>
-          </h2>
-          <p className={styles.sectionLead}>
-            #FIRSTLikeAGirl celebrates girls and women in FIRST and encourages
-            more girls to see themselves in robotics. The campaign shows that
-            girls can build, code, lead, and bring ideas that make every
-            robotics team stronger.
-          </p>
-        </div>
+        <h2 id="mission-title" className={styles.campaignBanner}>
+          <a href="https://firstlikeagirl.com/boards/" target="_blank" rel="noreferrer">
+            <Image
+              src="/images/firstlikeagirl-mark.png"
+              width={1200}
+              height={153}
+              alt="Official #FIRSTLikeAGirl campaign mark"
+              sizes="(max-width: 700px) 88vw, (max-width: 1200px) 48vw, 600px"
+            />
+            <span className={styles.srOnly}> (opens in a new tab)</span>
+          </a>
+        </h2>
+        <Image
+          className={styles.campaignPhoto}
+          src="/images/firstlikeagirl-team.webp"
+          width={2048}
+          height={1366}
+          sizes="(max-width: 900px) 92vw, 820px"
+          alt="Four ConnecTech teammates sitting together on a bench in their yellow team shirts."
+        />
+        <p className={styles.sectionLead}>
+          #FIRSTLikeAGirl celebrates girls and women in FIRST and encourages
+          more girls to see themselves in robotics. The campaign shows that
+          girls can build, code, lead, and bring ideas that make every
+          robotics team stronger.
+        </p>
       </section>
 
       <KickoffGallery />
-
       <FllKickoffSection />
 
       <section
         id="consult"
-        className={`${styles.chapter} ${styles.consult}`}
+        className={`${styles.section} ${styles.sectionPanel}`}
         aria-labelledby="consult-title"
-        data-chapter="03"
       >
-        <div className={styles.copy}>
-          <span className={styles.sectionLabel}>02 / PASSING IT FORWARD</span>
-          <div className={styles.consultBanner}>
-            <div className={styles.consultBannerText}>
-              <span>FREE GUIDANCE / NEW FLL TEAMS</span>
-              <h2 id="consult-title">ConnecTech <em>Consult</em></h2>
-            </div>
-            <Image
-              className={styles.consultMark}
-              src="/images/brand/connectech-official.png"
-              width={180}
-              height={180}
-              alt=""
-              sizes="(max-width: 700px) 100px, 160px"
-            />
+        <div className={styles.consultBanner}>
+          <div>
+            <h2 id="consult-title">ConnecTech <em>Consult</em></h2>
           </div>
-          <p className={styles.sectionLead}>
-            Starting a FIRST LEGO League team? We share what we have learned
-            with new teams, free of charge.
-          </p>
-          <ul className={styles.consultTopics}>
-            <li>
-              <span>01</span>
-              <div>
-                <h3>Build and code</h3>
-                <p>Talk through robot design, programming and testing questions.</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <h3>Work as a team</h3>
-                <p>Find ways to plan, share roles and learn from each test.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <h3>Develop an idea</h3>
-                <p>Shape and present your innovation project with confidence.</p>
-              </div>
-            </li>
-          </ul>
-          <a
-            className={styles.achievement}
-            href="https://www.bayviewglen.ca/the-glen-spring-26-robotics/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Our 2025–26 Ontario Provincial Championship <span aria-hidden="true">↗</span>
-            <span className={styles.srOnly}>
-              {" "}
-              (school report, opens in a new tab)
-            </span>
-          </a>
-          <a
-            className={styles.consultAction}
-            href="mailto:connectech27757@gmail.com?subject=ConnecTech%20Consult"
-          >
-            <span>Contact ConnecTech</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <Image
+            className={styles.consultMark}
+            src="/images/brand/connectech-official.png"
+            width={180}
+            height={180}
+            alt=""
+            sizes="(max-width: 700px) 100px, 160px"
+          />
+        </div>
+        <p className={styles.sectionLead}>
+          Starting a FIRST LEGO League team? We share what we have learned
+          with new teams, free of charge.
+        </p>
+        <ul className={styles.consultTopics}>
+          <li>
+            <div>
+              <h3>Build and code</h3>
+              <p>Talk through robot design, programming and testing questions.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Work as a team</h3>
+              <p>Find ways to plan, share roles and learn from each test.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Develop an idea</h3>
+              <p>Shape and present your innovation project with confidence.</p>
+            </div>
+          </li>
+        </ul>
+        <a
+          className={styles.achievement}
+          href="https://www.bayviewglen.ca/the-glen-spring-26-robotics/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Our 2025–26 Ontario Provincial Championship <span aria-hidden="true">↗</span>
+          <span className={styles.srOnly}>
+            {" "}
+            (school report, opens in a new tab)
+          </span>
+        </a>
+        <a
+          className={styles.consultAction}
+          href="mailto:connectech27757@gmail.com?subject=ConnecTech%20Consult"
+        >
+          <span>Contact ConnecTech</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section id="media" aria-labelledby="media-title">
+        <div className={styles.mediaOverview}>
+          <header className={styles.mediaHeading}>
+            <h2 id="media-title">Our Media</h2>
+            <p>For media inquiries, email <a href="mailto:connectech27757@gmail.com">connectech27757@gmail.com</a>.</p>
+          </header>
+          <div className={styles.mediaGrid}>
+            {mediaChannels.map((channel) => (
+              <article key={channel.name} className={styles.mediaCard}>
+                <h3>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d={channel.iconPath} />
+                  </svg>
+                  {channel.name}
+                </h3>
+                <figure>
+                  <Image src={channel.photo} width={900} height={600} alt={channel.alt} unoptimized />
+                  <figcaption><a href={channel.gallery}>{channel.caption}</a></figcaption>
+                </figure>
+                <a className={styles.channelLink} href={channel.href}>{channel.action}</a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -178,6 +357,10 @@ export default function Home() {
             <small>BAYVIEW GLEN / TORONTO</small>
           </span>
         </Link>
+        <nav aria-label="Team links" className={styles.teamLinks}>
+          {mediaChannels.map(({ name, href }) => <a key={name} href={href}>{name}</a>)}
+          <Link href="/unearthed">2025–26 season archive</Link>
+        </nav>
       </footer>
     </main>
   );

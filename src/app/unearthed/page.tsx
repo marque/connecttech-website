@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SeasonNav from "@/components/SeasonNav";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { coreValues } from "@/lib/core-values";
 import brandStyles from "../page.module.css";
 
 interface Fireball {
@@ -457,15 +458,6 @@ export default function Home() {
     { name: "Lionel Meshi", image: "/images/lionelmeshi.png", run: 3, missions: "10, 11, 12" },
     { name: "The Thwacker", image: "/images/thwacker.png", run: 4, missions: "5, 6, 7, 8" },
     { name: "The T-rex", image: "/images/trex.png", run: 5, missions: "9, 10, 14" },
-  ];
-
-  const coreValues = [
-    { name: "Discovery", image: "/images/img_51_1.jpeg", description: "We explore new skills and ideas" },
-    { name: "Innovation", image: "/images/img_51_6.jpeg", description: "We use creativity and persistence to solve problems" },
-    { name: "Impact", image: "/images/img_51_2.jpeg", description: "We apply what we learn to improve our world" },
-    { name: "Inclusion", image: "/images/img_51_5.jpeg", description: "We respect each other and embrace our differences" },
-    { name: "Teamwork", image: "/images/img_51_3.jpeg", description: "We are stronger when we work together" },
-    { name: "Fun", image: "/images/img_51_4.jpeg", description: "We enjoy and celebrate what we do!" },
   ];
 
   const howItWorksSteps = [

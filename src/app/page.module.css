@@ -1,26 +1,22 @@
 .page {
   --brand-yellow: #f5c518;
-  --season-green: #b8cba7;
-  --ink: #0c0d0e;
+  --surface: #fff5c2;
+  --card: #fff;
+  --ink: var(--color-gray-900);
+  --muted: var(--color-gray-600);
+  --accent-ink: var(--color-yellow-800);
+  --line: #dccf98;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--ink);
-  color: #f5f3ec;
-  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
   min-height: 100svh;
 }
-.page::before {
-  position: fixed;
-  inset: 0;
-  content: "";
-  background:
-    radial-gradient(ellipse at 77% 42%, #3d382455, transparent 52%),
-    linear-gradient(125deg, #111310, #0c0d0e 65%);
-  z-index: -2;
-  pointer-events: none;
-}
 .header {
+  background: var(--card);
+  font-family: var(--font-geist-sans), sans-serif;
   height: 104px;
   position: absolute;
   top: 0;
@@ -32,14 +28,14 @@
   padding: 0 5%;
   gap: 24px;
   z-index: 8;
-  border-bottom: 1px solid #f5c51830;
+  border-bottom: 1px solid var(--line);
   box-shadow: inset 0 2px var(--brand-yellow);
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--brand-yellow);
+  color: var(--accent-ink);
   font-size: 24px;
   letter-spacing: -1.1px;
   font-weight: 750;
@@ -47,7 +43,7 @@
   text-decoration: none;
 }
 .brandAccent {
-  color: var(--brand-yellow);
+  color: var(--accent-ink);
 }
 .brand small {
   display: block;
@@ -56,7 +52,7 @@
     monospace;
   letter-spacing: 1.7px;
   margin-top: 8px;
-  color: #afafa3;
+  color: var(--muted);
 }
 .brandLogo {
   width: 58px;
@@ -65,493 +61,141 @@
   border-radius: 4px;
   flex-shrink: 0;
 }
-.brandLogo,
-.footerBrand img {
-  /* The chain already rises about 20 degrees within the original badge. */
-  transform: rotate(-25deg);
-  transform-origin: center;
-}
-.headerCta {
-  font-size: 12px;
+
+.header { position: relative; }
+.header .brandLogo { width: 82px; height: 82px; }
+.headerCta { font-weight: 600; font-size: 14px; }
+.headerCta span { margin-left: 10px; }
+.page { font-family: var(--font-geist-sans), sans-serif; }
+.page [id] { scroll-margin-top: 70px; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+.skip { position: fixed; top: 10px; left: 12px; z-index: 20; transform: translateY(-160%); background: white; padding: 10px; }
+.skip:focus { transform: none; }
+
+.sectionNav {
+  position: sticky;
+  top: 0;
+  z-index: 7;
   display: flex;
+  justify-content: safe center;
   align-items: center;
-  gap: 24px;
-  text-decoration: none;
+  gap: clamp(16px, 4vw, 54px);
+  padding: 0 5%;
+  overflow-x: auto;
+  white-space: nowrap;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
 }
-.headerCta span {
-  color: var(--brand-yellow);
-  font-size: 19px;
+.sectionNav a { padding: 14px 2px; font-size: 14px; font-weight: 650; }
+.sectionNav a:hover, .teamLinks a:hover, .headerCta:hover { text-decoration: underline; }
+.sectionNav a:focus-visible { outline-offset: -3px; }
+.hero { text-align: center; padding: clamp(16px, 2vw, 28px) 4% 52px; }
+.season {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 24px;
+  background: var(--brand-yellow);
+  font-weight: 700;
+  font-size: 14px;
 }
-.chapter {
-  position: relative;
-  min-height: 110svh;
-  display: flex;
-  align-items: center;
-  padding: 145px 8.5% 120px;
-  z-index: 2;
-  pointer-events: none;
-  scroll-margin-top: 0;
-}
-.chapter a {
-  pointer-events: auto;
-}
-.copy {
-  width: 45%;
-  max-width: 610px;
-}
-.hero {
-  min-height: 100svh;
-  padding-top: 150px;
-  padding-bottom: 130px;
-}
-.hero .copy {
-  width: 57%;
-  max-width: 760px;
-}
-.hero h1 {
-  font-size: clamp(56px, 6.8vw, 112px);
-  font-weight: 510;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  margin: 0 0 30px;
-  position: relative;
-}
-.outline {
-  color: var(--brand-yellow);
-}
-.intro {
-  max-width: 305px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: #a2aba5;
-  letter-spacing: -0.1px;
-}
-.mobileRobot {
-  display: none;
-}
-.mission {
-  justify-content: flex-end;
-  min-height: 120svh;
-}
-.mission .copy {
-  width: min(50vw, 620px);
-  max-width: none;
-}
-.chapter h2 {
-  font-size: clamp(42px, 4.1vw, 68px);
-  font-weight: 480;
-  line-height: 1.07;
-  letter-spacing: -0.065em;
-  margin: 0 0 28px;
-}
-.chapter h2 em {
-  font-style: normal;
-  color: #e6d689;
-}
-.chapter .copy > p {
-  font-size: 13px;
-  line-height: 1.95;
-  color: #a8b2ab;
-  max-width: 355px;
-}
-.sectionLabel {
+.hero h1 { margin: 16px auto 12px; font-size: clamp(36px, 4.8vw, 74px); font-weight: 750; letter-spacing: -.055em; line-height: 1.05; text-wrap: balance; }
+.intro, .section > p, .sectionLead { margin: 12px auto 24px; max-width: 68ch; color: var(--muted); line-height: 1.6; font-size: clamp(16px, 1.3vw, 19px); }
+.campaignPhoto {
   display: block;
-  margin-bottom: 18px;
-  color: #d0ad3d;
-  font: 10px var(--font-geist-mono), monospace;
-  letter-spacing: 1.7px;
-}
-.campaignBanner {
   width: 100%;
-  margin: 0;
-  padding: clamp(22px, 2.4vw, 34px);
-  background: #f8f8f5;
-  border-top: 3px solid var(--brand-yellow);
-  border-radius: 3px;
-  box-shadow: 0 20px 70px #00000045;
-  pointer-events: auto;
+  max-width: 820px;
+  height: auto;
+  margin: 0 auto 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #44370c24;
 }
-.campaignBanner a,
-.campaignBanner img { display: block; width: 100%; }
-.campaignBanner img { height: auto; }
-.chapter .copy > .sectionLead {
-  max-width: 52ch;
-  margin: 29px 0 0;
-  color: #c4ccc3;
-  font-size: clamp(17px, 1.45vw, 20px);
-  line-height: 1.55;
-  letter-spacing: -0.015em;
+.portraits { max-width: 820px; margin: 0 auto; }
+.portraits > button { touch-action: pan-y pinch-zoom; }
+.portraitTrack { display: grid; width: 100%; height: 100%; }
+.portraitTrack img { grid-area: 1 / 1; width: 100%; height: 100%; }
+.portraitTrack img[aria-hidden="true"] { transform: translateX(-100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .portraitTrack[data-started="true"] img[aria-hidden="false"] { animation: portraitEnter 1s ease-in-out; }
+  .portraitTrack[data-started="true"] img[aria-hidden="true"] { animation: portraitExit 1s ease-in-out; }
 }
-.consult {
-  min-height: 125svh;
+@keyframes portraitEnter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes portraitExit { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.quickLinks, .values, .consultTopics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.quickLinks { max-width: 820px; margin: 22px auto 0; }
+.quickLinks a { display: flex; justify-content: space-between; padding: 18px 20px; gap: 10px; border-radius: 12px; font-weight: 700; background: var(--card); border: 1px solid var(--line); }
+.quickLinks a:hover { box-shadow: 0 3px 10px #66521530; text-decoration: underline; }
+
+.section { margin: 0 auto; width: min(1120px, 92%); padding: clamp(40px, 5vw, 72px) 0; text-align: center; border-top: 1px solid var(--line); }
+.section h2, .mediaHeading h2 { font-weight: 730; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.04em; }
+.mediaOverview {
+  width: min(1152px, 92%);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 72px) 0 12px;
 }
-.consult .copy {
-  width: min(50vw, 620px);
-  max-width: none;
-}
-.consultBanner {
-  position: relative;
+.mediaHeading { text-align: center; margin-bottom: 32px; }
+.mediaHeading p { margin: 12px 0 0; color: var(--muted); }
+.mediaHeading a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration: underline; }
+.mediaGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.mediaCard {
   display: flex;
-  align-items: center;
-  min-height: 184px;
-  overflow: hidden;
-  padding: 25px 160px 25px 30px;
-  border-top: 3px solid var(--brand-yellow);
-  border-radius: 3px;
-  background:
-    radial-gradient(circle at 84% 50%, #f5c51830, transparent 37%),
-    linear-gradient(110deg, #22291e, #111712 72%);
-  box-shadow: inset 0 0 0 1px #f5c51855, 0 20px 70px #00000045;
+  flex-direction: column;
+  padding: clamp(16px, 2vw, 24px);
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 8px 16px #40340a12;
 }
-.consultBannerText { position: relative; z-index: 1; }
-.consultBannerText > span {
-  color: #becaa8;
-  font: 9px var(--font-geist-mono), monospace;
-  letter-spacing: 1.2px;
+.mediaCard h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 24px; font-weight: 700; }
+.mediaCard svg { color: #ca8a04; }
+.mediaCard img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+.mediaCard figcaption { padding: 10px 0 20px; font-size: 14px; color: var(--muted); }
+.mediaCard figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.channelLink { align-self: center; margin-top: auto; padding: 12px 24px; border-radius: 999px; background: var(--brand-yellow); color: #171717; font-weight: 700; text-align: center; }
+.channelLink:hover { background: #eab308; text-decoration: underline; }
+@media (max-width: 767px) {
+  .mediaGrid { grid-template-columns: 1fr; gap: 20px; }
 }
-.consultBannerText h2 {
-  margin: 14px 0 0;
-  font-size: clamp(34px, 3.6vw, 52px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.055em;
+.viewer { background: var(--card); max-width: 900px; margin: 24px auto 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.values, .consultTopics { list-style: none; padding: 0; margin: 32px auto; }
+.values li, .consultTopics li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 16px; }
+.values img { display: block; height: 68px; object-fit: contain; margin: 0 auto 12px; }
+.values h3, .consultTopics h3 { font-weight: 700; font-size: 20px; }
+.values p, .consultTopics p { color: var(--muted); line-height: 1.5; margin-top: 6px; }
+.campaignBanner { width: min(600px, 90%); margin: 0 auto 24px; }
+.campaignBanner a, .campaignBanner img { width: 100%; height: auto; display: block; }
+.consultBanner, .footer, .teamLinks, .footerBrand { display: flex; align-items: center; gap: 16px; }
+.sectionPanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding-inline: clamp(16px, 4vw, 48px);
+  margin-bottom: 32px;
 }
-.consultBannerText h2 em { display: block; color: var(--brand-yellow); }
-.consultMark {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  width: 140px;
-  height: 140px;
-  object-fit: contain;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 8px 20px #00000055);
-}
-.consultTopics {
-  list-style: none;
-  margin: 28px 0 16px;
-  padding: 0;
-  border-top: 1px solid #ffffff2d;
-}
-.consultTopics li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid #ffffff2d;
-}
-.consultTopics li > span {
-  padding-top: 4px;
-  color: var(--brand-yellow);
-  font: 10px var(--font-geist-mono), monospace;
-}
-.consultTopics h3 {
-  margin: 0 0 5px;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-.consultTopics p {
-  max-width: 45ch;
-  margin: 0;
-  color: #b5c0b7;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.consultAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
-  min-height: 50px;
-  margin-top: 25px;
-  margin-left: 24px;
-  padding: 0 19px;
-  border-radius: 3px;
-  background: var(--brand-yellow);
-  color: #111712;
-  font-size: 16px;
-  font-weight: 650;
-  text-decoration: none;
-}
-.consultAction:hover { background: #ffda4c; }
-.consultAction span:last-child { font-size: 21px; }
-.footer {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 27px 5%;
-  border-top: 1px solid #ffffff18;
-  font:
-    8px var(--font-geist-mono),
-    monospace;
-  letter-spacing: 0.8px;
-  color: #a8b1a7;
-}
-.footer a {
-  text-decoration: none;
-}
-.footerBrand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font:
-    600 17px var(--font-geist-sans),
-    sans-serif;
-  letter-spacing: -0.6px;
-  color: #f5f3ec;
-}
-.footerBrand img {
-  border-radius: 3px;
-}
-.footerBrand small {
-  display: block;
-  margin-top: 7px;
-  font:
-    7px var(--font-geist-mono),
-    monospace;
-  letter-spacing: 1px;
-  color: #aaa99b;
-}
-.muted {
-  color: #768176;
-}
-.skip {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  transform: translateY(-200%);
-  z-index: 20;
-  background: var(--brand-yellow);
-  color: #121a12;
-  padding: 10px;
-}
-.skip:focus {
-  transform: none;
-}
-.page a:focus-visible,
-.page button:focus-visible {
-  outline: 2px solid var(--brand-yellow);
-  outline-offset: 6px;
-}
-.srOnly {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-@media (min-width: 1600px) {
-  .chapter {
-    padding-left: 10%;
-    padding-right: 10%;
-  }
-  .hero .copy {
-    max-width: 790px;
-  }
-}
+.consultBanner { justify-content: center; flex-direction: row-reverse; }
+.consultMark { width: 64px; height: 64px; object-fit: contain; }
+.consultBanner em { color: var(--accent-ink); font-style: normal; }
+.achievement { text-decoration: underline; text-underline-offset: 4px; }
+.consultAction { display: flex; width: fit-content; gap: 18px; align-items: center; margin: 20px auto 0; background: var(--ink); color: white; padding: 14px 24px; border-radius: 28px; font-weight: 600; }
+.footer { border-top: 1px solid var(--line); padding: 28px 5%; justify-content: space-between; flex-wrap: wrap; }
+.footerBrand { font-weight: 700; }
+.footerBrand small { display: block; font-size: 9px; letter-spacing: .12em; }
+.teamLinks { flex-wrap: wrap; font-size: 14px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1050px) {
-  .header {
-    padding: 0 4%;
-    gap: 15px;
-  }
-  .brand {
-    font-size: 21px;
-  }
-  .headerCta {
-    display: none;
-  }
-  .chapter {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
-  .hero h1 {
-    font-size: 7.3vw;
-  }
-  .copy {
-    width: 47%;
-  }
-  .mission .copy {
-    width: 50%;
-  }
-  .chapter h2 {
-    font-size: 5vw;
-  }
+  .header { padding: 0 4%; }
+  .brand { font-size: 21px; }
+  .headerCta { display: none; }
 }
 @media (max-width: 700px) {
-  .header {
-    height: 134px;
-    align-items: flex-start;
-    padding: 16px 6% 0;
-    border: 0;
-  }
+  .header { height: 150px; align-items: flex-start; padding: 14px 6% 0; }
   .brand { font-size: 22px; gap: 10px; }
   .brand small { font-size: 7px; margin-top: 6px; letter-spacing: 1.5px; }
   .brandLogo { width: 42px; height: 42px; }
-  .headerCta { display: none; }
-  .chapter {
-    min-height: 0;
-    display: block;
-    padding: 62px 6% 70px;
-  }
-  .hero { padding-top: 156px; }
-  .mobileRobot { display: block; width: 100%; margin-top: 24px; }
-  .hero .copy, .mission .copy, .consult .copy {
-    width: 100%;
-    max-width: none;
-    position: relative;
-    isolation: isolate;
-  }
-  .copy::before { display: none; }
-  .hero h1 {
-    font-size: clamp(38px, 12.5vw, 76px);
-    line-height: 1;
-    letter-spacing: -0.065em;
-    margin-bottom: 20px;
-  }
-  .chapter .copy > p {
-    font-size: 15px;
-    line-height: 1.65;
-    max-width: 38ch;
-    color: #bec5bf;
-  }
-  .hero .copy > p { font-size: 14px; line-height: 1.6; }
-  .chapter h2, .consult h2 {
-    font-size: clamp(36px, 10.8vw, 62px);
-    line-height: 1.06;
-    margin-bottom: 24px;
-  }
-  .sectionLabel { margin-bottom: 14px; }
-  .campaignBanner { padding: 18px; margin-bottom: 0; }
-  .chapter .copy > .sectionLead {
-    max-width: 48ch;
-    margin-top: 24px;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  .consultBanner { min-height: 144px; padding: 20px 108px 20px 20px; }
-  .consultBannerText > span { font-size: 8px; }
-  .consultBannerText h2 {
-    margin: 12px 0 0;
-    font-size: clamp(28px, 7.7vw, 40px);
-    line-height: 1;
-  }
-  .consultMark { right: 8px; width: 96px; height: 96px; }
-  .consultTopics { margin-top: 24px; }
-  .consultTopics h3 { font-size: 18px; }
-  .consultTopics p { font-size: 14px; }
-  .consultAction {
-    width: 100%;
-    justify-content: space-between;
-    min-height: 56px;
-    margin-left: 0;
-    gap: 8px;
-    font-size: 16px;
-  }
-  .consult .achievement { font-size: 14px; line-height: 1.45; }
-  .footer {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    font-size: 10px;
-    padding: 24px 6% calc(28px + env(safe-area-inset-bottom));
-    gap: 18px;
-    background: var(--ink);
-  }
-  .footer a { min-height: 44px; display: flex; align-items: center; }
+  .header .brandLogo { width: 62px; height: 62px; }
+  .sectionNav { gap: 18px; }
+  .quickLinks, .consultTopics { grid-template-columns: 1fr; gap: 8px; }
+  .quickLinks a { padding: 14px 18px; }
+  .values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .values li { padding: 18px 10px; }
+  .consultMark { width: 44px; height: 44px; }
 }
-@media (max-width: 700px) and (max-height: 740px) {
-  .hero { padding-top: 145px; }
-  .hero h1 { font-size: clamp(34px, 11vw, 48px); margin-bottom: 14px; }
-  .hero .copy > p { font-size: 13px; }
-}
-@media (min-width: 701px) and (max-width: 1050px) and (max-height: 500px) {
-  .hero { padding-top: 132px; }
-  .hero h1 { font-size: 5.8vw; margin-bottom: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page * {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-}
-
-.achievement {
-  display: inline-block;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #e6d689;
-  margin-top: 8px;
-  text-decoration: none;
-  border-bottom: 1px solid #f5c51840;
-  padding-bottom: 6px;
-}
-
-/* A centered introduction and robot, followed by yellow community sections. */
-.page { background: #f5c518; }
-.page::before { display: none; }
-.header { position: relative; background: #101310; }
-.chapter { display: block; min-height: 0; padding: 64px 6%; pointer-events: auto; }
-.hero { background: #101310; text-align: center; padding-top: 64px; }
-.hero .copy { width: 100%; max-width: 900px; margin: 0 auto; }
-.hero h1 { font-size: clamp(42px, 6vw, 80px); }
-.hero .copy > p { max-width: 680px; margin: 24px auto 0; font-size: 18px; line-height: 1.7; color: #c1cabe; }
-.mobileRobot { display: block; width: 100%; max-width: 960px; margin: 32px auto 0; }
-.mission, .consult { background: #f5c518; color: #101310; }
-.mission .copy, .consult .copy { width: 100%; max-width: 1100px; margin: 0 auto; }
-.mission .sectionLabel, .consult .sectionLabel { color: #433600; }
-.mission .campaignBanner { max-width: 850px; margin: 0 auto; border-radius: 20px; }
-.chapter .copy > .sectionLead { max-width: none; padding: 32px; margin: 28px 0 0; border-radius: 20px; background: #fff; color: #263140; font-size: 20px; line-height: 1.7; text-align: center; }
-.consultBanner { border-radius: 20px; }
-.consultTopics { background: #fff; padding: 24px 32px; border-radius: 20px; }
-.consultTopics h3 { color: #172019; }
-.consultTopics p { color: #4e5b51; }
-@media (max-width: 700px) {
- .hero { padding-top: 40px; }
- .hero .copy > p { font-size: 16px; }
- .chapter .copy > .sectionLead { padding: 24px; font-size: 17px; }
-}
-
-/* Rounded yellow panels and solid black cards. */
-.page, .hero, .header, .footer { background: #000; }
-.mission, .consult {
- width: calc(100% - 48px);
- max-width: 1280px;
- margin: 32px auto;
- padding: 48px;
- border-radius: 28px;
- background: #f5c518;
-}
-.mission .campaignBanner, .consultBanner, .consultTopics, .chapter .copy > .sectionLead { background: #000; box-shadow: none; }
-.chapter .copy > .sectionLead { color: #f5f3ec; }
-.consultBannerText h2, .consultBannerText h2 em, .consultTopics h3, .brand, .footerBrand, .brandAccent { color: #f5c518; }
-.consultBannerText > span, .consultTopics p { color: #d0d0d0; }
-.consult .achievement { color: #000; text-decoration-color: #000; }
-.consultAction { background: #000; color: #f5c518; }
-.consultAction:hover { background: #202020; }
-.footerBrand small { color: #c1cabe; }
-@media (max-width: 700px) {
- .mission, .consult { width: calc(100% - 24px); margin: 20px auto; padding: 28px 20px; border-radius: 22px; }
-}
-
-/* Yellow cards, keeping the same rounded layout. */
-.mission .campaignBanner, .consultBanner, .consultTopics, .chapter .copy > .sectionLead { background: #f5c518; border: 1px solid #0003; color: #000; }
-.consultBannerText h2, .consultBannerText h2 em, .consultBannerText > span, .consultTopics h3, .consultTopics p, .consultTopics li > span { color: #000; }
-.consultTopics li { border-color: #0003; }
-.mobileRobot { background: #f5c518; border-radius: 28px; padding: 20px; overflow: hidden; }
-@media (max-width: 700px) { .mobileRobot { padding: 8px; border-radius: 22px; } }
-
-/* Keep the supplied logos upright. */
-.brandLogo, .footerBrand img { transform: none; }
-
-.header .brandLogo { width: 82px; height: 82px; }
-@media (max-width: 700px) { .header .brandLogo { width: 62px; height: 62px; } }
-
-@media (max-width: 700px) { .header { height: 150px; } }

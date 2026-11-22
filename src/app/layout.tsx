@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ConnecTech #27757 | BIOGLOW 2026–27",
   description:
-    "Small bricks. Bigger possibilities. Meet ConnecTech, Bayview Glen's FIRST LEGO League team, and discover BIOGLOW, FIRSTLikeAGirl and ConnecTech Consult.",
+    "Meet ConnecTech #27757, Bayview Glen's FIRST LEGO League team. Explore the BIOGLOW season, the UNEARTHED archive, FIRSTLikeAGirl and ConnecTech Consult.",
   keywords: [
     "BIOGLOW",
     "biodiversity",
