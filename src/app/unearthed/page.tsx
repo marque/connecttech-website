@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import AutoScrollButton from "@/components/AutoScrollButton";
 import SeasonNav from "@/components/SeasonNav";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { coreValues } from "@/lib/core-values";
@@ -24,32 +25,6 @@ interface Warning {
 }
 
 export default function Home() {
-  const [autoScroll, setAutoScroll] = useState(false);
-  const autoScrollRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (autoScroll) {
-      const scroll = () => {
-        window.scrollBy(0, 2);
-        if ((window.innerHeight + Math.ceil(window.scrollY)) >= document.body.scrollHeight - 2) {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
-        autoScrollRef.current = requestAnimationFrame(scroll);
-      };
-      autoScrollRef.current = requestAnimationFrame(scroll);
-    } else {
-      if (autoScrollRef.current) {
-        cancelAnimationFrame(autoScrollRef.current);
-        autoScrollRef.current = null;
-      }
-    }
-    return () => {
-      if (autoScrollRef.current) {
-        cancelAnimationFrame(autoScrollRef.current);
-      }
-    };
-  }, [autoScroll]);
-
   const [showGame, setShowGame] = useState(false);
   const [gameScore, setGameScore] = useState(0);
   const [gameActive, setGameActive] = useState(false);
@@ -2045,17 +2020,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* Auto-Scroll Floating Button - hidden on mobile */}
-      <button
-        onClick={() => setAutoScroll(!autoScroll)}
-        className={`hidden md:block fixed bottom-6 right-6 z-50 px-4 py-3 rounded-full font-bold text-sm shadow-lg transition-all duration-300 hover:scale-105 ${
-          autoScroll
-            ? "bg-red-500 hover:bg-red-600 text-white"
-            : "bg-gray-900 hover:bg-gray-800 text-white"
-        }`}
-      >
-        {autoScroll ? "Stop Scroll" : "Auto-Scroll"}
-      </button>
+      <AutoScrollButton />
     </div>
   );
 }

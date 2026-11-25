@@ -2,6 +2,7 @@ import FllKickoffSection from "@/components/FllKickoffSection";
 import KickoffGallery from "@/components/KickoffGallery";
 import Link from "next/link";
 import Image from "next/image";
+import AutoScrollButton from "@/components/AutoScrollButton";
 import SeasonNav from "@/components/SeasonNav";
 import TeamPortraits from "@/components/TeamPortraits";
 import RobotExperience from "@/components/RobotExperience";
@@ -362,6 +363,7 @@ export default function Home() {
           <Link href="/unearthed">2025–26 season archive</Link>
         </nav>
       </footer>
+      <AutoScrollButton pixelsPerFrame={1.5} />
     </main>
   );
 }
