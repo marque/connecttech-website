@@ -299,25 +299,25 @@ export default function Home() {
 
         <section id="bee-the-change" aria-labelledby="bee-the-change-title" className="flex flex-col items-center gap-5 rounded-2xl border border-yellow-200 bg-white p-5 sm:p-8">
           <h3 id="bee-the-change-title" className="text-3xl font-bold">Bee The Change</h3>
-          <div className="grid w-full max-w-4xl grid-cols-[16fr_9fr] items-center gap-2 sm:gap-4">
+          <div className="grid w-full grid-cols-2 gap-2 sm:gap-4">
             <Image
               src="/images/bee-the-change.webp"
               width={1600}
               height={1200}
-              sizes="(min-width: 1080px) 564px, 56vw"
+              sizes="(min-width: 1220px) 520px, 46vw"
               alt="Honey jars and bee-themed gifts on the ConnecTech campaign table beside a Bee Facts display."
-              className="h-auto w-full rounded-xl"
+              className="aspect-square h-auto w-full rounded-xl object-cover"
             />
             <Image
               src="/images/bee-the-change-team.webp"
               width={1200}
               height={1600}
-              sizes="(min-width: 1080px) 317px, 32vw"
+              sizes="(min-width: 1220px) 520px, 46vw"
               alt="Three ConnecTech teammates in yellow shirts stand behind the Bee The Change campaign table."
-              className="h-auto w-full rounded-xl"
+              className="aspect-square h-auto w-full rounded-xl object-cover object-top"
             />
           </div>
-          <p className="w-full max-w-[640px] text-left text-lg leading-relaxed text-gray-700">
+          <p className="w-full text-left text-lg leading-relaxed text-gray-700">
             Our Bee The Change campaign supports Pollinator Partnership Canada, a charity dedicated to{" "}
             <strong>DISCOVERY</strong>, raising awareness about pollinators, and creating an{" "}
             <strong>IMPACT</strong> on our ecosystems. Together, we can take action to protect Pollinators, People, and the Planet!
