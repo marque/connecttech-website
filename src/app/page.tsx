@@ -241,6 +241,23 @@ export default function Home() {
             </a>
           </div>
         </div>
+        <section id="varroaguard-impact" aria-labelledby="impact-title" className="mt-10 rounded-2xl border border-yellow-200 bg-white p-5 sm:p-8">
+          <h3 id="impact-title" className="mb-6 text-3xl font-bold">Impact</h3>
+          <dl className="grid gap-6 text-left md:grid-cols-3 md:gap-8">
+            <div>
+              <dt className="text-xl font-bold text-yellow-800">Easy to use</dt>
+              <dd className="mt-2 leading-relaxed text-gray-700">We designed VarroaGuard to fit onto an existing hive so a beekeeper could start treatment with one button.</dd>
+            </div>
+            <div>
+              <dt className="text-xl font-bold text-yellow-800">Efficient</dt>
+              <dd className="mt-2 leading-relaxed text-gray-700">A planned phone alert would let beekeepers know as soon as the mite count reaches the treatment threshold.</dd>
+            </div>
+            <div>
+              <dt className="text-xl font-bold text-yellow-800">Effective</dt>
+              <dd className="mt-2 leading-relaxed text-gray-700">Our goal is to kill mites with carefully controlled heat while keeping the bees safe.</dd>
+            </div>
+          </dl>
+        </section>
         <section id="varroaguard-iterations" className="mt-14" aria-labelledby="iterations-title">
           <h3 id="iterations-title" className="mb-8 text-3xl font-bold">Design Iterations</h3>
           <ul className="grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
@@ -279,6 +296,25 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        <section id="bee-the-change" aria-labelledby="bee-the-change-title" className="grid items-center gap-6 rounded-2xl border border-yellow-200 bg-white p-5 text-left sm:p-8 lg:grid-cols-2 lg:gap-10">
+          <div>
+            <h3 id="bee-the-change-title" className="mb-3 text-3xl font-bold">Bee The Change</h3>
+            <p className="text-lg leading-relaxed text-gray-700">
+              Our Bee The Change campaign supports Pollinator Partnership Canada, a charity dedicated to{" "}
+              <strong>DISCOVERY</strong>, raising awareness about pollinators, and creating an{" "}
+              <strong>IMPACT</strong> on our ecosystems. Together, we can take action to protect Pollinators, People, and the Planet!
+            </p>
+          </div>
+          <Image
+            src="/images/bee-the-change.webp"
+            width={1600}
+            height={1200}
+            sizes="(min-width: 1024px) 510px, 90vw"
+            alt="Honey jars and bee-themed gifts on the ConnecTech campaign table beside a Bee Facts display."
+            className="h-auto w-full rounded-xl"
+          />
+        </section>
 
         <section id="team" className="mt-14" aria-labelledby="team-title">
           <h3 id="team-title" className="mb-8 text-3xl font-bold">Meet the Team</h3>
