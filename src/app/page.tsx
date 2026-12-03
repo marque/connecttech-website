@@ -193,7 +193,7 @@ export default function Home() {
               Beekeepers we interviewed described a common test that washes a sample of about
               300 bees in windshield washer fluid to count the mites. Those bees do not survive the test.
               Choosing a treatment is tricky, too, because mites can develop resistance to some treatments.
-              We knew ConnecTech had to find a better way.
+              We knew ConnecTech had to find a better way!
             </p>
           </div>
           <figure>
