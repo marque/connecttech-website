@@ -191,8 +191,9 @@ export default function Home() {
               How can you check a colony for mites without sacrificing the bees you want to protect?
               Varroa mites attach to honey bees, and an infestation can wipe out a colony.
               Beekeepers we interviewed described a common test that washes a sample of about
-              300 bees to count the mites. Those bees do not survive the test. Choosing a treatment is tricky, too,
-              because mites can develop resistance to some treatments.
+              300 bees in windshield washer fluid to count the mites. Those bees do not survive the test.
+              Choosing a treatment is tricky, too, because mites can develop resistance to some treatments.
+              We knew ConnecTech had to find a better way.
             </p>
           </div>
           <figure>
