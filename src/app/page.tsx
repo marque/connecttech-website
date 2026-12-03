@@ -297,23 +297,21 @@ export default function Home() {
           ))}
         </ul>
 
-        <section id="bee-the-change" aria-labelledby="bee-the-change-title" className="grid items-center gap-6 rounded-2xl border border-yellow-200 bg-white p-5 text-left sm:p-8 lg:grid-cols-2 lg:gap-10">
-          <div>
-            <h3 id="bee-the-change-title" className="mb-3 text-3xl font-bold">Bee The Change</h3>
-            <p className="text-lg leading-relaxed text-gray-700">
-              Our Bee The Change campaign supports Pollinator Partnership Canada, a charity dedicated to{" "}
-              <strong>DISCOVERY</strong>, raising awareness about pollinators, and creating an{" "}
-              <strong>IMPACT</strong> on our ecosystems. Together, we can take action to protect Pollinators, People, and the Planet!
-            </p>
-          </div>
+        <section id="bee-the-change" aria-labelledby="bee-the-change-title" className="flex flex-col items-center gap-5 rounded-2xl border border-yellow-200 bg-white p-5 sm:p-8">
+          <h3 id="bee-the-change-title" className="text-3xl font-bold">Bee The Change</h3>
           <Image
             src="/images/bee-the-change.webp"
             width={1600}
             height={1200}
-            sizes="(min-width: 1024px) 510px, 90vw"
+            sizes="(min-width: 768px) 640px, 90vw"
             alt="Honey jars and bee-themed gifts on the ConnecTech campaign table beside a Bee Facts display."
-            className="h-auto w-full rounded-xl"
+            className="h-auto w-full max-w-[640px] rounded-xl"
           />
+          <p className="w-full max-w-[640px] text-left text-lg leading-relaxed text-gray-700">
+            Our Bee The Change campaign supports Pollinator Partnership Canada, a charity dedicated to{" "}
+            <strong>DISCOVERY</strong>, raising awareness about pollinators, and creating an{" "}
+            <strong>IMPACT</strong> on our ecosystems. Together, we can take action to protect Pollinators, People, and the Planet!
+          </p>
         </section>
 
         <section id="team" className="mt-14" aria-labelledby="team-title">
