@@ -40,6 +40,16 @@ const robotRuns = [
   { run: 5, missions: [15], alt: "Robot with a wide black attachment angled down from its front." },
 ];
 
+const innovationIterations = [
+  { number: 1, name: "Aerosol Spray Mechanism", alt: "Two annotated line drawings of the hive and spray mechanism." },
+  { number: 2, name: "Chemical Releasing Pouch", alt: "A silver pouch fitted into a slot between two hive boxes." },
+  { number: 3, name: "Heating Pad", alt: "A glowing heating pad beneath the hive." },
+  { number: 4, name: "Side Heating System Position With Slit Heat Entry", alt: "A rectangular prototype frame wrapped in silver tape, with a cardboard housing on its right side." },
+  { number: 5, name: "Entrance Reducer", alt: "A white entrance reducer with a clear cover mounted on wood." },
+  { number: 6, name: "Smaller Perimeter and Back Heating System Positioning", alt: "A black hive frame with a round inlet on the rear panel." },
+  { number: 7, name: "Dot Diffuser", alt: "Rows of small holes across a black diffuser panel." },
+];
+
 const mediaChannels = [
   {
     name: "Instagram",
@@ -173,8 +183,87 @@ export default function Home() {
       </section>
 
       <section id="innovation" className={styles.section} aria-labelledby="innovation-title">
-        <h2 id="innovation-title">Innovation</h2>
-        <p>BIOGLOW project details are coming soon.</p>
+        <h2 id="innovation-title">BIOGLOW Innovation Project</h2>
+        <div className="my-10 grid items-center gap-6 text-left lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h3 className="mb-3 text-3xl font-bold">The Problem</h3>
+            <p className="text-lg leading-relaxed text-gray-700">
+              How can you check a colony for mites without sacrificing the bees you want to protect?
+              Varroa mites attach to honey bees, and an infestation can wipe out a colony.
+              Beekeepers we interviewed described a common test that washes a sample of about
+              300 bees to count the mites. Those bees do not survive the test. Choosing a treatment is tricky, too,
+              because mites can develop resistance to some treatments.
+            </p>
+          </div>
+          <figure>
+            <Image
+              src="/images/varroa-mites.jpg"
+              alt="Two reddish-brown, oval Varroa mites with short legs, magnified against a dark blue background."
+              width={640}
+              height={403}
+              sizes="(min-width: 1024px) 536px, 92vw"
+              className="h-auto w-full rounded-xl"
+            />
+            <figcaption className="mt-2 text-sm text-gray-600">
+              Varroa mites under magnification. Photo by{" "}
+              <a href="https://www.ars.usda.gov/oc/images/photos/apr10/k5111-7/" className="underline underline-offset-2">
+                Scott Bauer, USDA Agricultural Research Service
+              </a>.
+            </figcaption>
+          </figure>
+        </div>
+        <div id="varroaguard-solution" className="grid items-center gap-8 rounded-2xl border border-yellow-200 bg-white p-5 text-left sm:p-8 lg:grid-cols-2 lg:gap-12">
+          <figure>
+            <Image
+              src="/images/varroaguard-prototype-camera.webp"
+              alt="A camera mounted above the hive entrance connects by a ribbon cable to the Raspberry Pi behind a clear panel."
+              width={1500}
+              height={846}
+              sizes="(min-width: 1024px) 500px, 90vw"
+              className="h-auto w-full rounded-xl"
+            />
+            <figcaption className="mt-2 text-sm text-gray-600">The entrance camera and Raspberry Pi on our VarroaGuard prototype.</figcaption>
+          </figure>
+          <div>
+            <h3 className="mb-3 text-3xl font-bold">Our Solution</h3>
+            <p className="text-lg leading-relaxed text-gray-700">
+              We built VarroaGuard, a prototype that pairs a camera at the hive entrance with a
+              warm-air treatment system.
+            </p>
+            <ol aria-label="How VarroaGuard works" className="mt-5 list-decimal space-y-3 pl-6 marker:font-bold marker:text-yellow-800">
+              <li><strong>Detect</strong><p>The Raspberry Pi checks images of passing bees for mites.</p></li>
+              <li><strong>Decide</strong><p>A planned alert would help the beekeeper decide when to treat.</p></li>
+              <li><strong>Deliver</strong><p>Warm air flows through the hive while two probes track temperature.</p></li>
+            </ol>
+            <a href="https://varroaguard-design.vercel.app/how-it-works/" className="mt-5 inline-block font-semibold underline underline-offset-4">
+              Explore how VarroaGuard works
+            </a>
+          </div>
+        </div>
+        <section id="varroaguard-iterations" className="mt-14" aria-labelledby="iterations-title">
+          <h3 id="iterations-title" className="mb-8 text-3xl font-bold">Design Iterations</h3>
+          <ul className="grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+            {innovationIterations.map(({ number, name, alt }) => (
+              <li key={number} className="rounded-2xl border border-yellow-200 bg-white p-4">
+                <figure>
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={`/images/varroaguard-iterations/${number}.webp`}
+                      alt={alt}
+                      fill
+                      sizes="(min-width: 1024px) 340px, (min-width: 640px) 44vw, 90vw"
+                      className="object-contain"
+                    />
+                  </div>
+                  <figcaption className="mt-4">
+                    <span className="block text-sm font-semibold text-yellow-800">Iteration {number}</span>
+                    <span className="block text-lg font-bold">{name}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <section id="core-values" className={styles.section} aria-labelledby="values-title">
